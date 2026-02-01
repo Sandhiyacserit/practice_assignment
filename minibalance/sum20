@@ -1,0 +1,17 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SUM20.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01 ARR.
+          05 A PIC 9(3) OCCURS 20 TIMES.
+       01 I PIC 9(2).
+       01 SUM PIC 9(5) VALUE 0.
+
+       PROCEDURE DIVISION.
+           PERFORM VARYING I FROM 1 BY 1 UNTIL I > 20
+               ACCEPT A(I)
+               COMPUTE SUM = SUM + A(I)
+           END-PERFORM.
+           DISPLAY "Sum = " SUM.
+           STOP RUN.
